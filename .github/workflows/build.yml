@@ -1,26 +1,26 @@
-姓名: zip-ry FakeWechat.ipa有效负载
-在……之上: workflow_dispatch
-招聘:
-建立:
-连续的: macos-最新
-步骤:
-      - uses: 操作/结帐@v4
-      - 姓名: 安装xcodegen
-跑: 安装xcodegen安装xcodegen
-姓名姓名: Gen项目
-跑: 编码生成码生成
-姓名姓名: 建立
-跑: |
-xcodebuild-project FakeWechat.xcodeproj-scheme FakeWechat\
--sdk iPhoneOS-配置版本-derivedDataPath构建\
-姓名
-      - 姓名: 包
-跑: |
-mkdir-p有效载荷
-CP-r构建/构建/产品/发布-iPhoneos/FakeWechat。应用程序有效载荷/
-姓名
-      - 姓名: 上传
-uses: 操作/上载工件@v4
-和……一起:
-姓名: FakeWechat-ipa
-路径: FakeWechat.ipa
+name: build-ipa
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install xcodegen
+        run: brew install xcodegen
+      - name: gen project
+        run: xcodegen generate
+      - name: build
+        run: |
+          xcodebuild -project FakeWeChat.xcodeproj -scheme FakeWeChat \
+            -sdk iphoneos -configuration Release -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: package
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/FakeWeChat.app Payload/
+          zip -ry FakeWeChat.ipa Payload
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: FakeWeChat-ipa
+          path: FakeWeChat.ipa
