@@ -1,0 +1,24 @@
+name: FakeWeChat
+options:
+  bundleIdPrefix: com.fake
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  FakeWeChat:
+    type: application
+    platform: iOS
+    sources: [FakeWeChat.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fake.wechat
+        PRODUCT_NAME: FakeWeChat
+        INFOPLIST_KEY_CFBundleDisplayName: 微信
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  FakeWeChat:
+    build:
+      targets:
+        FakeWeChat: all
+    run:
+      config: Release
