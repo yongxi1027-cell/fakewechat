@@ -7,13 +7,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: install xcodegen
         run: brew install xcodegen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
       - name: gen project
         run: xcodegen generate
       - name: build
         run: |
           xcodebuild -project FakeWeChat.xcodeproj -scheme FakeWeChat \
-            -sdk iphoneos -configuration Release -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+            -destination 'generic/platform=iOS' -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_IDENTITY="" DEVELOPMENT_TEAM=""
       - name: package
         run: |
           mkdir -p Payload
