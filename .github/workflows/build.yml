@@ -2,6 +2,8 @@ name: build-ipa
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-latest
@@ -25,8 +27,8 @@ jobs:
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/FakeWeChat.app Payload/
           zip -ry FakeWeChat.ipa Payload
-      - name: upload
-        uses: actions/upload-artifact@v4
+      - name: release
+        uses: softprops/action-gh-release@v2
         with:
-          name: FakeWeChat-ipa
-          path: FakeWeChat.ipa
+          files: FakeWeChat.ipa
+          tag_name: v1.0
