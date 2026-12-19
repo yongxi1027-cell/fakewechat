@@ -7,7 +7,7 @@ targets:
   FakeWeChat:
     type: application
     platform: iOS
-    sources: [FakeWeChat.swift]
+    sources: [FakeWeChat.swift, 1794015531853.png]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.fake.wechat
