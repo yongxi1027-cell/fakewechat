@@ -63,11 +63,11 @@ struct MeView: View {
 
     private var header: some View {
         HStack(alignment: .top, spacing: 14) {
-            RoundedRectangle(cornerRadius: 12)
-                .fill(LinearGradient(colors: [Color(hex: 0x3A3A3A), Color(hex: 0x262626)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-                .frame(width: 66, height: 66)
-                .overlay(Text("傑").font(.system(size: 30, weight: .bold)).foregroundColor(C.txt))
+            Image("1794015531853")
+    .resizable()
+    .scaledToFill()
+    .frame(width: 66, height: 66)
+    .clipShape(RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 7) {
                 Text("傑").font(.system(size: 24, weight: .bold)).foregroundColor(C.txt)
                 Text("微信号：oyx_1027").font(.system(size: 13)).foregroundColor(C.txt2)
